@@ -1,0 +1,2995 @@
+<!-- KOBBY SUPPLIES COMPLETE POS SYSTEM - ENTERPRISE EDITION (FULLY WORKING) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kobby Supplies POS - Enterprise Edition</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* Your existing styles remain the same */
+body{background:#f5f6fa;font-family:'Segoe UI',sans-serif}
+
+/* Sidebar styles */
+.bg-dark{background:#1e1e2f!important}
+.nav-item{cursor:pointer;padding:8px;border-radius:5px;margin:2px 0}
+.nav-item:hover{background:#3498db}
+.nav-item.active{background:#27ae60}
+
+/* Login Page */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 400px;
+    animation: slideUp 0.5s;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Main App */
+.main-app {
+    display: none;
+}
+
+/* Role indicator */
+.role-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.role-admin { background: #e74c3c; color: white; }
+.role-cashier { background: #27ae60; color: white; }
+
+/* Payment buttons */
+.payment-btn{
+border:1px solid #ddd;
+border-radius:10px;
+padding:8px;
+text-align:center;
+cursor:pointer;
+transition:.2s;
+font-size:13px
+}
+.payment-btn:hover{background:#3498db;color:#fff}
+.payment-btn.active{background:#27ae60;color:#fff;border-color:#27ae60}
+
+/* Cart items */
+.cart-item{
+background:#f8f9fa;
+padding:8px;
+border-radius:5px;
+margin-bottom:5px;
+font-size:13px;
+border-left:3px solid #3498db
+}
+
+/* Payment section */
+.payment-section{
+background:#f0f7ff;
+padding:12px;
+border-radius:10px;
+margin:10px 0
+}
+
+.amount-input{
+font-size:18px;
+font-weight:bold;
+text-align:center
+}
+
+.change-positive{color:#27ae60;font-weight:bold;font-size:18px}
+.change-negative{color:#e74c3c;font-weight:bold;font-size:18px}
+
+/* receipt modal */
+.receipt-box{
+font-family:monospace;
+font-size:13px;
+background:#fff;
+padding:15px;
+border-radius:5px
+}
+
+/* Product cards with images */
+.product-card{
+border-radius:10px;
+transition:.2s;
+cursor:pointer;
+border:1px solid #eee;
+height:100%;
+overflow:hidden
+}
+.product-card:hover{
+transform:translateY(-3px);
+box-shadow:0 5px 15px rgba(0,0,0,0.1)
+}
+.product-img{
+height:120px;
+width:100%;
+object-fit:cover;
+background:#f0f0f0
+}
+
+/* Stock indicators */
+.stock-badge{
+font-size:11px;
+padding:2px 8px;
+border-radius:12px;
+display:inline-block
+}
+.stock-normal{background:#d4edda;color:#155724}
+.stock-low{background:#fff3cd;color:#856404}
+.stock-critical{background:#f8d7da;color:#721c24;animation:pulse 1s infinite}
+
+@keyframes pulse{
+0%{opacity:1}
+50%{opacity:0.7}
+100%{opacity:1}
+}
+
+/* Low stock warning banner */
+.lowstock-banner{
+background:#dc3545;
+color:white;
+padding:5px;
+text-align:center;
+font-size:12px;
+position:sticky;
+top:0;
+z-index:100;
+animation:slideDown 0.5s
+}
+@keyframes slideDown{
+from{transform:translateY(-100%)}
+to{transform:translateY(0)}
+}
+
+/* Report section */
+.report-section{
+background:white;
+border-radius:10px;
+padding:15px;
+margin-bottom:15px;
+box-shadow:0 2px 5px rgba(0,0,0,0.05)
+}
+
+.report-header{
+background:#1e1e2f;
+color:white;
+padding:10px;
+border-radius:8px;
+margin-bottom:10px
+}
+
+.report-stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:10px;
+margin-bottom:15px
+}
+
+.stat-card{
+background:#f8f9fa;
+padding:15px;
+border-radius:8px;
+text-align:center
+}
+.stat-card h3{margin:0;font-size:24px;color:#27ae60}
+.stat-card p{margin:0;font-size:12px;color:#6c757d}
+
+/* ===== NEW: Redesigned Cashier Section ===== */
+.cashier-section {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    margin-bottom: 15px;
+}
+
+.cashier-select {
+    background: #2d2d3f;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    width: 100%;
+    cursor: pointer;
+    outline: none !important;
+    box-shadow: none !important;
+    transition: all 0.3s;
+}
+
+.cashier-select:hover {
+    background: #3d3d55;
+    border-color: #555;
+}
+
+.cashier-select option {
+    background: #1e1e2f;
+    color: white;
+}
+
+/* ===== NEW: Product Grid with Vertical Scroll ===== */
+.products-grid-scroll {
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-right: -5px;
+}
+
+.products-grid-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.products-grid-scroll::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.products-grid-scroll::-webkit-scrollbar-thumb {
+    background: #27ae60;
+    border-radius: 10px;
+}
+
+.products-grid-scroll::-webkit-scrollbar-thumb:hover {
+    background: #219a52;
+}
+
+/* ===== FIXED: Categories with Vertical Scroll ===== */
+#category-list {
+    max-height: 350px;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-right: 5px;
+    display: block !important;
+}
+
+#category-list .nav-item {
+    display: block !important;
+    width: 100%;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+#category-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+#category-list::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);
+}
+
+#category-list::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 5px;
+}
+
+/* ===== NEW: Logo Upload Styles ===== */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.logo-container:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.logo-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #27ae60;
+}
+
+.logo-placeholder {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #27ae60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.auth-logo-container {
+    text-align: center;
+    margin-bottom: 20px;
+    cursor: pointer;
+    position: relative;
+}
+
+.auth-logo-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #27ae60;
+    padding: 5px;
+    transition: all 0.3s;
+}
+
+.auth-logo-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.auth-logo-placeholder {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #27ae60;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    border: 3px solid #27ae60;
+    transition: all 0.3s;
+}
+
+.auth-logo-placeholder:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ===== NEW: Remove blue focus from search bar ===== */
+#search:focus, #searchBtn:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border-color: #ddd !important;
+}
+
+#search:hover, #searchBtn:hover {
+    border-color: #27ae60 !important;
+}
+
+/* ===== NEW: User info display ===== */
+.user-info-display {
+    background: rgba(255,255,255,0.05);
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    border-left: 3px solid #27ae60;
+}
+
+.user-info-display i {
+    color: #27ae60;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.user-info-display span {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.user-info-display .user-role {
+    color: #27ae60;
+    font-size: 12px;
+    margin-left: 5px;
+    padding: 2px 8px;
+    background: rgba(39, 174, 96, 0.2);
+    border-radius: 12px;
+}
+
+/* ===== NEW: Login/Signup with icons ===== */
+.auth-icon {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.auth-icon i {
+    font-size: 60px;
+    color: #27ae60;
+    background: rgba(39, 174, 96, 0.1);
+    padding: 20px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    background: #f0f2f5;
+    padding: 5px;
+    border-radius: 15px;
+}
+
+.auth-tab {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    color: #666;
+}
+
+.auth-tab.active {
+    background: white;
+    color: #27ae60;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.auth-tab i {
+    margin-right: 8px;
+}
+
+/* Product disabled state */
+.product-card.disabled{
+opacity:0.5;
+cursor:not-allowed
+}
+.product-card.disabled:hover{transform:none}
+
+/* Tab navigation */
+.report-tabs{
+display:flex;
+gap:5px;
+margin-bottom:15px;
+border-bottom:2px solid #dee2e6
+}
+.report-tab{
+padding:8px 15px;
+cursor:pointer;
+border-radius:5px 5px 0 0
+}
+.report-tab.active{
+background:#1e1e2f;
+color:white
+}
+.report-tab.admin-only{
+background:#e74c3c;
+color:white
+}
+.report-tab.admin-only:hover{
+background:#c0392b
+}
+
+/* Admin badge */
+.admin-badge{
+background:#e74c3c;
+color:white;
+font-size:10px;
+padding:2px 8px;
+border-radius:12px;
+margin-left:8px;
+display:inline-block
+}
+
+/* Access denied */
+.access-denied{
+text-align:center;
+padding:50px;
+color:#e74c3c
+}
+
+/* Sync indicator */
+.sync-indicator {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: #27ae60;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    z-index: 9999;
+    animation: pulse 2s infinite;
+    display: none;
+}
+
+.sync-indicator.syncing {
+    background: #f39c12;
+    display: block;
+}
+
+.sync-indicator.success {
+    background: #27ae60;
+    display: block;
+    animation: none;
+}
+
+.sync-indicator.error {
+    background: #e74c3c;
+    display: block;
+    animation: none;
+}
+
+/* Product Management Styles */
+.add-product-btn {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-product-btn:hover {
+    background: #219a52;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+}
+
+.product-form {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 2px solid #27ae60;
+    display: none;
+    animation: slideDown 0.3s;
+}
+
+.product-form.show {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #2c3e50;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: #27ae60;
+    outline: none;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s;
+}
+
+.action-btn.edit { background: #3498db; color: white; }
+.action-btn.edit:hover { background: #2980b9; }
+.action-btn.delete { background: #e74c3c; color: white; }
+.action-btn.delete:hover { background: #c0392b; }
+.action-btn.restock { background: #27ae60; color: white; }
+.action-btn.restock:hover { background: #219a52; }
+
+.search-bar {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.search-bar select {
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    min-width: 150px;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.quick-action {
+    background: #f8f9fa;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quick-action:hover {
+    background: #27ae60;
+    color: white;
+    border-color: #27ae60;
+}
+
+/* Image Upload Styles */
+.image-upload-container {
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #f9f9f9;
+    margin-bottom: 15px;
+}
+
+.image-upload-container:hover {
+    border-color: #27ae60;
+    background: #f0f9f0;
+}
+
+.image-upload-container i {
+    font-size: 32px;
+    color: #27ae60;
+    margin-bottom: 10px;
+}
+
+.image-upload-container .file-name {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+    word-break: break-all;
+}
+
+.image-preview {
+    max-width: 100px;
+    max-height: 100px;
+    margin: 10px auto;
+    border-radius: 5px;
+    display: none;
+}
+
+.image-preview.show {
+    display: block;
+}
+
+#productImageFile {
+    display: none;
+}
+
+/* Default product images using emoji/icon fallback */
+.default-product-icon {
+    font-size: 48px;
+    color: #27ae60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 120px;
+    background: #f0f9f0;
+}
+
+/* Demo Notice */
+.demo-notice {
+    background: #f39c12;
+    color: white;
+    padding: 5px;
+    text-align: center;
+    font-size: 12px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.demo-notice i {
+    margin-right: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SYNC INDICATOR -->
+<div id="syncIndicator" class="sync-indicator">
+    <i class="fas fa-sync fa-spin me-2"></i>Syncing...
+</div>
+
+<!-- LOGIN PAGE (with icons and logo upload) -->
+<div id="loginPage" class="login-container">
+    <div class="login-box">
+        <!-- Logo Upload Section -->
+        <div class="auth-logo-container" onclick="document.getElementById('authLogoUpload').click()">
+            <div id="authLogoDisplay">
+                <div class="auth-logo-placeholder">
+                    <span>KS</span>
+                </div>
+            </div>
+            <input type="file" id="authLogoUpload" accept="image/*" style="display: none;" onchange="handleAuthLogoUpload(event)">
+            <p class="text-muted mt-2" style="font-size: 12px; cursor: pointer;">Click to upload logo</p>
+        </div>
+        
+        <div class="text-center mb-2">
+            <h2 class="mt-2">Kobby Supplies</h2>
+            <p class="text-muted">Enterprise POS System</p>
+        </div>
+        
+        <!-- Auth Tabs -->
+        <div class="auth-tabs">
+            <div class="auth-tab active" onclick="switchAuthTab('login')">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </div>
+            <div class="auth-tab" onclick="switchAuthTab('signup')">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </div>
+        </div>
+        
+        <!-- Login Form -->
+        <div id="loginForm" class="auth-form active">
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-user me-2"></i>Username</label>
+                    <input type="text" class="form-control" id="loginUsername" placeholder="Enter username" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-lock me-2"></i>Password</label>
+                    <input type="password" class="form-control" id="loginPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                </button>
+            </form>
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    Don't have an account? <a href="#" onclick="switchAuthTab('signup')">Sign up</a>
+                </small>
+            </div>
+        </div>
+        
+        <!-- Sign Up Form -->
+        <div id="signupForm" class="auth-form" style="display: none;">
+            <form onsubmit="handleSignup(event)">
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-user me-2"></i>Full Name</label>
+                    <input type="text" class="form-control" id="signupName" placeholder="Enter your full name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-user-tag me-2"></i>Username</label>
+                    <input type="text" class="form-control" id="signupUsername" placeholder="Choose a username" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-lock me-2"></i>Password</label>
+                    <input type="password" class="form-control" id="signupPassword" placeholder="Create a password" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-user-shield me-2"></i>Role</label>
+                    <select class="form-control" id="signupRole">
+                        <option value="cashier">Cashier</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-user-plus me-2"></i>Create Account
+                </button>
+            </form>
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    Already have an account? <a href="#" onclick="switchAuthTab('login')">Login</a>
+                </small>
+            </div>
+        </div>
+        
+        <div class="text-center mt-3">
+            <small class="text-muted">
+                <strong>Demo:</strong><br>
+                Cashier: cashier / cashier123<br>
+                Admin: admin / admin123
+            </small>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="mainApp" class="main-app">
+<div class="container-fluid">
+<div class="row">
+
+<!-- SIDEBAR -->
+<div class="col-md-2 bg-dark text-white p-3" style="min-height:100vh">
+    <div class="d-flex justify-content-between align-items-center">
+        <div class="logo-container" onclick="document.getElementById('sidebarLogoUpload').click()">
+            <div id="sidebarLogoDisplay">
+                <div class="logo-placeholder">
+                    <span>KS</span>
+                </div>
+            </div>
+            <h5 class="mb-0">Kobby Supplies</h5>
+            <input type="file" id="sidebarLogoUpload" accept="image/*" style="display: none;" onchange="handleSidebarLogoUpload(event)">
+        </div>
+        <span id="roleDisplay" class="role-badge role-cashier">CASHIER</span>
+    </div>
+    <hr>
+    
+    <!-- ===== NEW: Redesigned Cashier Section ===== -->
+    <h6 class="text-white-50 mb-2">CURRENT USER</h6>
+    <div class="user-info-display">
+        <i class="fas fa-user-circle"></i>
+        <span id="currentUserName">John Doe</span>
+        <span class="user-role" id="currentUserRole">CASHIER</span>
+    </div>
+    
+    <!-- Hidden cashier select (kept for functionality) -->
+    <select class="cashier-select" id="cashierName" style="display: none;">
+        <!-- Options will be populated dynamically -->
+    </select>
+    
+<h6 class="text-white-50 mt-3">CATEGORIES</h6>
+<ul class="nav flex-column" id="category-list" style="list-style:none;padding-left:0">
+    <li class="nav-item text-white active" data-category="all"><i class="fas fa-th-large me-2"></i>All Products</li>
+    <li class="nav-item text-white" data-category="tapes"><i class="fas fa-tape me-2"></i>Tapes & Adhesives</li>
+    <li class="nav-item text-white" data-category="hinges"><i class="fas fa-door-open me-2"></i>Hinges</li>
+    <li class="nav-item text-white" data-category="bolts"><i class="fas fa-lock me-2"></i>Tower Bolts</li>
+    <li class="nav-item text-white" data-category="nails-pound"><i class="fas fa-weight-hanging me-2"></i>Nails - Per Pound</li>
+    <li class="nav-item text-white" data-category="nails-box"><i class="fas fa-box me-2"></i>Nails - By Box</li>
+    <li class="nav-item text-white" data-category="nails-special"><i class="fas fa-hammer me-2"></i>Specialty Nails</li>
+    <li class="nav-item text-white" data-category="hammers"><i class="fas fa-hammer me-2"></i>Hammers</li>
+    <li class="nav-item text-white" data-category="measuring"><i class="fas fa-ruler me-2"></i>Measuring Tools</li>
+    <li class="nav-item text-white" data-category="nets"><i class="fas fa-network-wired me-2"></i>Nets & Screens</li>
+    <li class="nav-item text-white" data-category="sandpaper"><i class="fas fa-file me-2"></i>Sandpaper</li>
+    <li class="nav-item text-white" data-category="brushes"><i class="fas fa-paint-brush me-2"></i>Brushes</li>
+    <li class="nav-item text-white" data-category="locks"><i class="fas fa-lock me-2"></i>Locks</li>
+    <li class="nav-item text-white" data-category="sprays"><i class="fas fa-spray-can me-2"></i>Sprays</li>
+    <li class="nav-item text-white" data-category="chemicals"><i class="fas fa-flask me-2"></i>Chemicals</li>
+    <li class="nav-item text-white" data-category="saws"><i class="fas fa-cut me-2"></i>Saws</li>
+    <li class="nav-item text-white" data-category="roofing-unit"><i class="fas fa-home me-2"></i>Roofing Sheets - Unit</li>
+    <li class="nav-item text-white" data-category="roofing-packet"><i class="fas fa-box me-2"></i>Roofing Sheets - Packet</li>
+    <li class="nav-item text-white" data-category="shovels"><i class="fas fa-trowel me-2"></i>Shovels</li>
+    <li class="nav-item text-white" data-category="hoses"><i class="fas fa-water me-2"></i>Hoses</li>
+    <li class="nav-item text-white" data-category="cutting-tools"><i class="fas fa-cut me-2"></i>Cutting Tools</li>
+    <li class="nav-item text-white" data-category="pickaxes"><i class="fas fa-hammer me-2"></i>Pickaxes</li>
+    <li class="nav-item text-white" data-category="electrodes"><i class="fas fa-bolt me-2"></i>Electrodes</li>
+    <li class="nav-item text-white" data-category="headpans"><i class="fas fa-box me-2"></i>Headpans</li>
+    <li class="nav-item text-white" data-category="ekobit"><i class="fas fa-road me-2"></i>Ekobit</li>
+    <li class="nav-item text-white" data-category="mesh"><i class="fas fa-border-all me-2"></i>Wire Mesh</li>
+    <li class="nav-item text-white" data-category="wires"><i class="fas fa-link me-2"></i>Wires & Chains</li>
+    <li class="nav-item text-white" data-category="wheelbarrows"><i class="fas fa-truck me-2"></i>Wheelbarrows</li>
+    <li class="nav-item text-white" data-category="discs"><i class="fas fa-compact-disc me-2"></i>Grinding/Cutting Discs</li>
+    <li class="nav-item text-white" data-category="spanners"><i class="fas fa-wrench me-2"></i>Spanners</li>
+    <li class="nav-item text-white" data-category="glass"><i class="fas fa-window-maximize me-2"></i>Louver Glass</li>
+</ul>
+    
+    <hr>
+    <!-- Quick Stock Summary -->
+    <div class="small">
+        <h6 class="text-white-50">STOCK ALERTS</h6>
+        <div id="stockSummary"></div>
+    </div>
+    
+    <hr>
+    <!-- Logout button -->
+    <button class="btn btn-outline-light w-100 mt-2" onclick="logout()">
+        <i class="fas fa-sign-out-alt me-2"></i>Logout
+    </button>
+</div>
+
+<!-- PRODUCTS & REPORTS SECTION -->
+<div class="col-md-7 p-4" style="max-height:100vh;overflow:auto">
+
+<!-- Low Stock Warning Banner - Dynamic -->
+<div id="lowStockBanner" style="display:none" class="lowstock-banner">
+    <i class="fas fa-exclamation-triangle me-2"></i>
+    <span id="lowStockMessage"></span>
+</div>
+
+<!-- Tabs for Products/Reports - Reports tab ONLY visible to Admin -->
+<div class="report-tabs">
+    <div class="report-tab active" onclick="showTab('products')">🛒 Products</div>
+    <div class="report-tab" id="reportsTabBtn" onclick="showTab('reports')" style="display:none">
+        📊 Sales Reports <span class="admin-badge">Admin</span>
+    </div>
+    <div class="report-tab" id="inventoryTabBtn" onclick="showTab('inventory')" style="display:none">
+        📦 Inventory <span class="admin-badge">Admin</span>
+    </div>
+    <div class="report-tab" id="manageTabBtn" onclick="showTab('manage')" style="display:none">
+        ✚ Manage Products <span class="admin-badge">Admin</span>
+    </div>
+</div>
+
+<!-- PRODUCTS TAB -->
+<div id="productsTab">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4><i class="fas fa-box me-2"></i>Products</h4>
+        <div class="d-flex w-50">
+            <input class="form-control" id="search" placeholder=" Search material..." style="border-radius:20px 0 0 20px">
+            <button class="btn btn-primary" id="searchBtn" style="border-radius:0 20px 20px 0"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+    
+    <!-- ===== NEW: Products Grid with Vertical Scroll ===== -->
+    <div class="products-grid-scroll">
+        <div class="row" id="product-list"></div>
+    </div>
+</div>
+
+<!-- REPORTS TAB (Initially Hidden - Admin Only) -->
+<div id="reportsTab" style="display:none">
+    <h4 class="mb-3"><i class="fas fa-chart-bar me-2"></i>Sales Reports <span class="admin-badge">Admin Only</span></h4>
+    
+    <!-- Date Filter -->
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <select class="form-control" id="reportPeriod">
+                <option value="today">Today</option>
+                <option value="yesterday">Yesterday</option>
+                <option value="week">This Week</option>
+                <option value="month">This Month</option>
+                <option value="custom">Custom Range</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <input type="date" class="form-control" id="startDate">
+        </div>
+        <div class="col-md-3">
+            <input type="date" class="form-control" id="endDate">
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" onclick="generateReport()">Filter</button>
+        </div>
+    </div>
+    
+    <!-- Report Stats - Start with zeros -->
+    <div class="report-stats">
+        <div class="stat-card">
+            <h3 id="totalSales">0.00</h3>
+            <p>Total Sales (GH₵)</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="totalOrders">0</h3>
+            <p>Total Orders</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="avgOrder">0.00</h3>
+            <p>Avg Order Value</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="topProduct">-</h3>
+            <p>Top Product</p>
+        </div>
+    </div>
+    
+    <!-- Sales by Cashier -->
+    <div class="report-section">
+        <h6><i class="fas fa-users me-2"></i>Sales by Cashier</h6>
+        <div id="cashierSales" class="small"></div>
+    </div>
+    
+    <!-- Payment Methods Breakdown -->
+    <div class="report-section">
+        <h6><i class="fas fa-credit-card me-2"></i>Payment Methods</h6>
+        <div id="paymentBreakdown" class="small"></div>
+    </div>
+    
+    <!-- Detailed Sales Table -->
+    <div class="report-section">
+        <h6><i class="fas fa-list me-2"></i>Transaction History</h6>
+        <div style="max-height:300px;overflow:auto">
+            <table class="table table-sm">
+                <thead><tr><th>Time</th><th>Cashier</th><th>Items</th><th>Total</th><th>Payment</th></tr></thead>
+                <tbody id="salesTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- INVENTORY TAB (Admin Only) -->
+<div id="inventoryTab" style="display:none">
+    <h4 class="mb-3"><i class="fas fa-warehouse me-2"></i>Inventory Management <span class="admin-badge">Admin Only</span></h4>
+    
+    <!-- Stock Level Summary -->
+    <div class="report-section">
+        <div class="d-flex justify-content-between mb-2">
+            <h6>Current Stock Levels</h6>
+            <div>
+                <label class="me-2">Low Stock Alert: <input type="number" id="lowStockThreshold" value="5" style="width:60px"></label>
+                <button class="btn btn-sm btn-primary" onclick="updateStockThreshold()">Apply</button>
+            </div>
+        </div>
+        <table class="table table-sm">
+            <thead>
+                <tr><th>Product</th><th>Category</th><th>In Stock</th><th>Sold Today</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="inventoryTable"></tbody>
+        </table>
+    </div>
+    
+    <!-- Restock Section -->
+    <div class="report-section">
+        <h6>Restock Suggestions</h6>
+        <div id="restockSuggestions" class="small"></div>
+    </div>
+</div>
+
+<!-- MANAGE PRODUCTS TAB (Admin Only) -->
+<div id="manageTab" style="display:none">
+    <h4 class="mb-3"><i class="fas fa-boxes me-2"></i>Product Management <span class="admin-badge">Admin Only</span></h4>
+    
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <div class="quick-action" onclick="showAddProductForm()">
+            <i class="fas fa-plus-circle"></i>
+            <span>Add New Product</span>
+        </div>
+        <div class="quick-action" onclick="bulkRestockAll()">
+            <i class="fas fa-truck"></i>
+            <span>Bulk Restock</span>
+        </div>
+        <div class="quick-action" onclick="exportProducts()">
+            <i class="fas fa-file-export"></i>
+            <span>Export List</span>
+        </div>
+    </div>
+    
+    <!-- Add Product Form -->
+    <div id="addProductForm" class="product-form">
+        <h6 class="mb-3"><i class="fas fa-plus-circle me-2"></i>Add New Product</h6>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="newProductName" placeholder="e.g., Black Tape">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select id="newProductCategory">
+                    <option value="tapes">Tapes & Adhesives</option>
+                    <option value="hinges">Hinges</option>
+                    <option value="bolts">Tower Bolts</option>
+                    <option value="nails-pound">Nails - Per Pound</option>
+                    <option value="nails-box">Nails - By Box</option>
+                    <option value="nails-special">Specialty Nails</option>
+                    <option value="hammers">Hammers</option>
+                    <option value="measuring">Measuring Tools</option>
+                    <option value="nets">Nets & Screens</option>
+                    <option value="sandpaper">Sandpaper</option>
+                    <option value="brushes">Brushes</option>
+                    <option value="locks">Locks</option>
+                    <option value="sprays">Sprays</option>
+                    <option value="chemicals">Chemicals</option>
+                    <option value="saws">Saws</option>
+                    <option value="roofing-unit">Roofing Sheets - Unit</option>
+                    <option value="roofing-packet">Roofing Sheets - Packet</option>
+                    <option value="shovels">Shovels</option>
+                    <option value="hoses">Hoses</option>
+                    <option value="cutting-tools">Cutting Tools</option>
+                    <option value="pickaxes">Pickaxes</option>
+                    <option value="electrodes">Electrodes</option>
+                    <option value="headpans">Headpans</option>
+                    <option value="ekobit">Ekobit</option>
+                    <option value="mesh">Wire Mesh</option>
+                    <option value="wires">Wires & Chains</option>
+                    <option value="wheelbarrows">Wheelbarrows</option>
+                    <option value="discs">Grinding/Cutting Discs</option>
+                    <option value="spanners">Spanners</option>
+                    <option value="glass">Louver Glass</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Price (GH₵)</label>
+                <input type="number" id="newProductPrice" placeholder="0.00" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>Initial Stock</label>
+                <input type="number" id="newProductStock" placeholder="0">
+            </div>
+        </div>
+        
+        <!-- Image Upload Section -->
+        <div class="form-group">
+            <label>Product Image</label>
+            <div class="image-upload-container" onclick="document.getElementById('productImageFile').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <div>Click to upload image or drag & drop</div>
+                <div class="file-name" id="imageFileName">No file chosen</div>
+                <img id="imagePreview" class="image-preview" src="#" alt="Preview">
+            </div>
+            <input type="file" id="productImageFile" accept="image/*" onchange="handleImageUpload(event)">
+            <input type="hidden" id="newProductImage" value="">
+        </div>
+        
+        <div class="d-flex gap-2">
+            <button class="btn btn-success" onclick="addNewProduct()">
+                <i class="fas fa-save me-2"></i>Save Product
+            </button>
+            <button class="btn btn-secondary" onclick="hideAddProductForm()">
+                <i class="fas fa-times me-2"></i>Cancel
+            </button>
+        </div>
+    </div>
+    
+    <!-- Edit Product Modal -->
+    <div class="modal fade" id="editProductModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Edit Product</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editProductId">
+                    
+                    <!-- Current Image Preview -->
+                    <div class="text-center mb-3">
+                        <div id="editImagePreviewContainer" style="width: 100px; height: 100px; margin: 0 auto; border-radius: 10px; overflow: hidden; border: 2px solid #27ae60;">
+                            <div id="editImagePreview" class="default-product-icon" style="font-size: 48px; line-height: 100px;">📦</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" class="form-control" id="editProductName">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select class="form-control" id="editProductCategory">
+                            <option value="tapes">Tapes & Adhesives</option>
+                            <option value="hinges">Hinges</option>
+                            <option value="bolts">Tower Bolts</option>
+                            <option value="nails-pound">Nails - Per Pound</option>
+                            <option value="nails-box">Nails - By Box</option>
+                            <option value="nails-special">Specialty Nails</option>
+                            <option value="hammers">Hammers</option>
+                            <option value="measuring">Measuring Tools</option>
+                            <option value="nets">Nets & Screens</option>
+                            <option value="sandpaper">Sandpaper</option>
+                            <option value="brushes">Brushes</option>
+                            <option value="locks">Locks</option>
+                            <option value="sprays">Sprays</option>
+                            <option value="chemicals">Chemicals</option>
+                            <option value="saws">Saws</option>
+                            <option value="roofing-unit">Roofing Sheets - Unit</option>
+                            <option value="roofing-packet">Roofing Sheets - Packet</option>
+                            <option value="shovels">Shovels</option>
+                            <option value="hoses">Hoses</option>
+                            <option value="cutting-tools">Cutting Tools</option>
+                            <option value="pickaxes">Pickaxes</option>
+                            <option value="electrodes">Electrodes</option>
+                            <option value="headpans">Headpans</option>
+                            <option value="ekobit">Ekobit</option>
+                            <option value="mesh">Wire Mesh</option>
+                            <option value="wires">Wires & Chains</option>
+                            <option value="wheelbarrows">Wheelbarrows</option>
+                            <option value="discs">Grinding/Cutting Discs</option>
+                            <option value="spanners">Spanners</option>
+                            <option value="glass">Louver Glass</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Price (GH₵)</label>
+                            <input type="number" class="form-control" id="editProductPrice" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Stock</label>
+                            <input type="number" class="form-control" id="editProductStock">
+                        </div>
+                    </div>
+                    
+                    <!-- Image Upload Section for Edit -->
+                    <div class="form-group">
+                        <label>Update Product Image</label>
+                        <div class="image-upload-container" onclick="document.getElementById('editProductImageFile').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <div>Click to upload new image</div>
+                            <div class="file-name" id="editImageFileName">No file chosen</div>
+                            <img id="editImagePreviewImg" class="image-preview" src="#" alt="Preview">
+                        </div>
+                        <input type="file" id="editProductImageFile" accept="image/*" style="display: none;" onchange="handleEditImageUpload(event)">
+                        <input type="hidden" id="editProductImage" value="">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" onclick="saveProductEdit()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <input type="text" id="manageSearch" placeholder="Search products..." onkeyup="filterManageProducts()">
+        <select id="manageCategory" onchange="filterManageProducts()">
+            <option value="all">All Categories</option>
+            <option value="tapes">Tapes & Adhesives</option>
+            <option value="hinges">Hinges</option>
+            <option value="bolts">Tower Bolts</option>
+            <option value="nails-pound">Nails - Per Pound</option>
+            <option value="nails-box">Nails - By Box</option>
+            <option value="nails-special">Specialty Nails</option>
+            <option value="hammers">Hammers</option>
+            <option value="measuring">Measuring Tools</option>
+            <option value="nets">Nets & Screens</option>
+            <option value="sandpaper">Sandpaper</option>
+            <option value="brushes">Brushes</option>
+            <option value="locks">Locks</option>
+            <option value="sprays">Sprays</option>
+            <option value="chemicals">Chemicals</option>
+            <option value="saws">Saws</option>
+            <option value="roofing-unit">Roofing Sheets - Unit</option>
+            <option value="roofing-packet">Roofing Sheets - Packet</option>
+            <option value="shovels">Shovels</option>
+            <option value="hoses">Hoses</option>
+            <option value="cutting-tools">Cutting Tools</option>
+            <option value="pickaxes">Pickaxes</option>
+            <option value="electrodes">Electrodes</option>
+            <option value="headpans">Headpans</option>
+            <option value="ekobit">Ekobit</option>
+            <option value="mesh">Wire Mesh</option>
+            <option value="wires">Wires & Chains</option>
+            <option value="wheelbarrows">Wheelbarrows</option>
+            <option value="discs">Grinding/Cutting Discs</option>
+            <option value="spanners">Spanners</option>
+            <option value="glass">Louver Glass</option>
+        </select>
+    </div>
+    
+    <!-- Products Table -->
+    <div class="report-section">
+        <table class="table table-sm">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Sold Today</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="manageProductsTable"></tbody>
+        </table>
+    </div>
+</div>
+
+</div>
+
+<!-- ORDER PANEL -->
+<div class="col-md-3 p-3 bg-white border-start" style="height:100vh;overflow:auto;position:sticky;top:0">
+
+<h5 class="mb-3"><i class="fas fa-shopping-cart me-2"></i>Order Panel</h5>
+
+<!-- CUSTOMER -->
+<div class="mb-3">
+<label class="form-label small">Customer</label>
+<select class="form-control form-select" id="customer">
+<option>🚶 Walk-in Customer</option>
+<option>👷 Contractor Mensah</option>
+<option>👨‍🔧 Site Engineer Kojo</option>
+<option>🏢 Adom Construction</option>
+</select>
+</div>
+
+<!-- CART -->
+<div id="cart-items" style="max-height:200px;overflow:auto" class="mb-2"></div>
+
+<!-- EXTRA CHARGES -->
+<div class="row g-2 mb-2">
+<div class="col-6">
+<input type="number" id="discount" class="form-control form-control-sm" placeholder="Discount (GH₵)" value="0" min="0">
+</div>
+<div class="col-6">
+<input type="number" id="shipping" class="form-control form-control-sm" placeholder="Delivery (GH₵)" value="0" min="0">
+</div>
+</div>
+
+<div class="form-check mb-2">
+<input class="form-check-input" type="checkbox" id="roundoff">
+<label class="form-check-label small">Round off to nearest Cedi</label>
+</div>
+
+<!-- TOTALS -->
+<div class="bg-light p-3 rounded">
+<div class="d-flex justify-content-between small mb-1">
+<span>Subtotal:</span>
+<span>GH₵ <span id="subtotal">0.00</span></span>
+</div>
+<div class="d-flex justify-content-between small mb-1">
+<span>Tax (0%):</span>
+<span>GH₵ <span id="tax">0.00</span></span>
+</div>
+<div class="d-flex justify-content-between small mb-1">
+<span>Discount:</span>
+<span>- GH₵ <span id="disc">0.00</span></span>
+</div>
+<div class="d-flex justify-content-between small mb-1">
+<span>Delivery:</span>
+<span>+ GH₵ <span id="ship">0.00</span></span>
+</div>
+<hr class="my-2">
+<div class="d-flex justify-content-between fw-bold">
+<span>TOTAL:</span>
+<span class="text-primary">GH₵ <span id="total">0.00</span></span>
+</div>
+</div>
+
+<!-- PAYMENT SECTION -->
+<div class="payment-section mt-3">
+<h6 class="mb-2"><i class="fas fa-money-bill me-2"></i>Payment</h6>
+            
+<!-- Payment Method -->
+<div class="row g-2 mb-3">
+<div class="col-4"><div class="payment-btn active" data-pay="Cash">💵 Cash</div></div>
+<div class="col-4"><div class="payment-btn" data-pay="MoMo">📱 MoMo</div></div>
+<div class="col-4"><div class="payment-btn" data-pay="Card">💳 Card</div></div>
+<div class="col-6"><div class="payment-btn" data-pay="Bank">🏦 Bank</div></div>
+<div class="col-6"><div class="payment-btn" data-pay="POS">🖨️ POS</div></div>
+</div>
+
+<!-- Amount Received & Change -->
+<div class="bg-white p-2 rounded">
+<div class="mb-2">
+<label class="small">Amount Received (GH₵)</label>
+<input type="number" id="amountReceived" class="form-control amount-input" placeholder="0.00" value="0" min="0" step="0.01">
+</div>
+<div class="d-flex justify-content-between align-items-center">
+<span class="small">Change to give:</span>
+<span id="changeAmount" class="change-positive">GH₵ 0.00</span>
+</div>
+</div>
+</div>
+
+<!-- ACTION BUTTONS -->
+<button class="btn btn-success w-100 mt-2" onclick="placeOrder()">
+<i class="fas fa-check-circle me-2"></i>Place Order
+</button>
+<button class="btn btn-danger w-100 mt-2" onclick="clearCart()">
+<i class="fas fa-trash me-2"></i>Clear Cart
+</button>
+
+<!-- Quick Stats -->
+<div class="small text-muted mt-2 text-center">
+<span id="itemCount">0</span> items in cart
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="modal fade" id="receiptModal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header bg-success text-white">
+<h5 class="modal-title"><i class="fas fa-receipt me-2"></i>Payment Receipt</h5>
+<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+<div id="receiptBox" class="receipt-box"></div>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+<button class="btn btn-primary" onclick="window.print()"><i class="fas fa-print me-2"></i>Print</button>
+</div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ============================================
+// KOBBY SUPPLIES POS - COMPLETE PRODUCT DATABASE
+// ============================================
+
+// ============================================
+// GLOBAL VARIABLES
+// ============================================
+let currentUser = null;
+let cart = [];
+let paymentMethod = "Cash";
+let currentCategory = "all";
+let searchTerm = "";
+let lowStockThreshold = 5;
+let sales = [];
+let products = [];
+let users = [];
+
+// ============================================
+// STORAGE KEYS
+// ============================================
+const STORAGE_KEYS = {
+    USERS: 'kobby_users',
+    PRODUCTS: 'kobby_products',
+    SALES: 'kobby_sales',
+    CART: 'kobby_cart',
+    SETTINGS: 'kobby_settings',
+    LOGO: 'kobby_logo',
+    LAST_UPDATE: 'kobby_last_update'
+};
+
+// ============================================
+// COMPLETE PRODUCT DATABASE - 116 ITEMS (Removed Cement, Iron Rods, Paint, Tiles, Plumbing)
+// ============================================
+const DEFAULT_PRODUCTS = [
+    // TAPES & ADHESIVES
+    {id: 1, name: "Black Tape", price: 5.00, cat: "tapes", stock: 50, image: "🎀", isEmoji: true},
+    {id: 2, name: "Masking Tape", price: 20.00, cat: "tapes", stock: 50, image: "🎀", isEmoji: true},
+    
+    // HINGES
+    {id: 3, name: "Hinges Oxford", price: 20.00, cat: "hinges", stock: 50, image: "🚪", isEmoji: true},
+    {id: 4, name: "Hinges Orange Box 2''", price: 2.50, cat: "hinges", stock: 50, image: "🚪", isEmoji: true},
+    {id: 5, name: "Hinges Orange Box 3''", price: 10.00, cat: "hinges", stock: 50, image: "🚪", isEmoji: true},
+    {id: 6, name: "Hinges Orange Box 4''", price: 15.00, cat: "hinges", stock: 50, image: "🚪", isEmoji: true},
+    
+    // TOWER BOLTS
+    {id: 7, name: "Tower Bolt Purple Box", price: 15.00, cat: "bolts", stock: 50, image: "🔒", isEmoji: true},
+    {id: 8, name: "Tower Bolt Heavy Duty 3''", price: 6.00, cat: "bolts", stock: 50, image: "🔒", isEmoji: true},
+    {id: 9, name: "Tower Bolt Heavy Duty 4''", price: 10.00, cat: "bolts", stock: 50, image: "🔒", isEmoji: true},
+    
+    // NAILS - PER POUND
+    {id: 10, name: "Nails 1'' (Per Pound)", price: 15.00, cat: "nails-pound", stock: 100, image: "🔨", isEmoji: true},
+    {id: 11, name: "Nails 1.5'' (Per Pound)", price: 15.00, cat: "nails-pound", stock: 100, image: "🔨", isEmoji: true},
+    {id: 12, name: "Nails 2'' (Per Pound)", price: 10.00, cat: "nails-pound", stock: 100, image: "🔨", isEmoji: true},
+    {id: 13, name: "Nails 2.5'' (Per Pound)", price: 10.00, cat: "nails-pound", stock: 100, image: "🔨", isEmoji: true},
+    {id: 14, name: "Nails 3'' (Per Pound)", price: 10.00, cat: "nails-pound", stock: 100, image: "🔨", isEmoji: true},
+    {id: 15, name: "Nails 4'' (Per Pound)", price: 10.00, cat: "nails-pound", stock: 100, image: "🔨", isEmoji: true},
+    
+    // NAILS - BY BOX
+    {id: 16, name: "Nails 1'' Box", price: 60.00, cat: "nails-box", stock: 50, image: "📦", isEmoji: true},
+    {id: 17, name: "Nails 1.5'' Box", price: 60.00, cat: "nails-box", stock: 50, image: "📦", isEmoji: true},
+    {id: 18, name: "Nails 2'' Box", price: 60.00, cat: "nails-box", stock: 50, image: "📦", isEmoji: true},
+    {id: 19, name: "Nails 2.5'' Box", price: 65.00, cat: "nails-box", stock: 50, image: "📦", isEmoji: true},
+    {id: 20, name: "Nails 3'' Box", price: 60.00, cat: "nails-box", stock: 50, image: "📦", isEmoji: true},
+    {id: 21, name: "Nails 4'' Box", price: 60.00, cat: "nails-box", stock: 50, image: "📦", isEmoji: true},
+    
+    // SPECIALTY NAILS
+    {id: 22, name: "Concrete Nails", price: 25.00, cat: "nails-special", stock: 100, image: "🔨", isEmoji: true},
+    {id: 23, name: "Roofing Nails", price: 43.00, cat: "nails-special", stock: 100, image: "🔨", isEmoji: true},
+    {id: 24, name: "Felt Nails", price: 25.00, cat: "nails-special", stock: 100, image: "🔨", isEmoji: true},
+    
+    // HAMMERS
+    {id: 25, name: "Hammer Blue & Black", price: 35.00, cat: "hammers", stock: 30, image: "🔨", isEmoji: true},
+    {id: 26, name: "Hammer USA Colours", price: 35.00, cat: "hammers", stock: 30, image: "🔨", isEmoji: true},
+    
+    // MEASURING TOOLS
+    {id: 27, name: "Tape Measure Big", price: 30.00, cat: "measuring", stock: 30, image: "📏", isEmoji: true},
+    {id: 28, name: "Level Ash", price: 50.00, cat: "measuring", stock: 20, image: "📐", isEmoji: true},
+    {id: 29, name: "Level Blue Black", price: 75.00, cat: "measuring", stock: 20, image: "📐", isEmoji: true},
+    {id: 30, name: "Level Red & Ash", price: 40.00, cat: "measuring", stock: 20, image: "📐", isEmoji: true},
+    {id: 31, name: "Level Black & Orange", price: 75.00, cat: "measuring", stock: 20, image: "📐", isEmoji: true},
+    
+    // NETS & SCREENS
+    {id: 32, name: "Mosquito Net Blue - Unit", price: 12.00, cat: "nets", stock: 100, image: "🦟", isEmoji: true},
+    {id: 33, name: "Mosquito Net Yellow - Unit", price: 12.00, cat: "nets", stock: 100, image: "🦟", isEmoji: true},
+    {id: 34, name: "Mosquito Net Green - Unit", price: 12.00, cat: "nets", stock: 100, image: "🦟", isEmoji: true},
+    {id: 35, name: "Mosquito Net Pack (100 pcs)", price: 100.00, cat: "nets", stock: 20, image: "📦", isEmoji: true},
+    {id: 36, name: "Fibre Net - Unit", price: 15.00, cat: "nets", stock: 100, image: "🕸️", isEmoji: true},
+    {id: 37, name: "Fibre Net Pack (11 pcs)", price: 165.00, cat: "nets", stock: 20, image: "📦", isEmoji: true},
+    
+    // SANDPAPER
+    {id: 38, name: "Sandpaper Rough - Unit", price: 7.00, cat: "sandpaper", stock: 200, image: "📄", isEmoji: true},
+    {id: 39, name: "Sandpaper Rough Bundle (36 pcs)", price: 250.00, cat: "sandpaper", stock: 30, image: "📦", isEmoji: true},
+    {id: 40, name: "Sandpaper Smooth - Unit", price: 7.00, cat: "sandpaper", stock: 200, image: "📄", isEmoji: true},
+    {id: 41, name: "Sandpaper Smooth Bundle (36 pcs)", price: 250.00, cat: "sandpaper", stock: 30, image: "📦", isEmoji: true},
+    
+    // PAINTING BRUSHES
+    {id: 42, name: "Painting Brush 2''", price: 7.00, cat: "brushes", stock: 50, image: "🖌️", isEmoji: true},
+    {id: 43, name: "Painting Brush 3''", price: 8.00, cat: "brushes", stock: 50, image: "🖌️", isEmoji: true},
+    {id: 44, name: "Painting Brush 4''", price: 10.00, cat: "brushes", stock: 50, image: "🖌️", isEmoji: true},
+    
+    // LOCKS
+    {id: 45, name: "Lock EL (23# AB)", price: 90.00, cat: "locks", stock: 30, image: "🔒", isEmoji: true},
+    {id: 46, name: "Lock RENZ Red", price: 90.00, cat: "locks", stock: 30, image: "🔒", isEmoji: true},
+    {id: 47, name: "Lock RENZ Orange BN", price: 100.00, cat: "locks", stock: 30, image: "🔒", isEmoji: true},
+    {id: 48, name: "Lock Big Zipstark", price: 130.00, cat: "locks", stock: 20, image: "🔒", isEmoji: true},
+    {id: 49, name: "Lock Zipstark", price: 120.00, cat: "locks", stock: 20, image: "🔒", isEmoji: true},
+    {id: 50, name: "Lock Dancombe", price: 100.00, cat: "locks", stock: 25, image: "🔒", isEmoji: true},
+    {id: 51, name: "Lock Robson A1", price: 95.00, cat: "locks", stock: 25, image: "🔒", isEmoji: true},
+    {id: 52, name: "Lock Robson As", price: 85.00, cat: "locks", stock: 25, image: "🔒", isEmoji: true},
+    {id: 53, name: "Lock Okuka Orange Box", price: 85.00, cat: "locks", stock: 25, image: "🔒", isEmoji: true},
+    {id: 54, name: "Lock Okuka Yellow Box", price: 95.00, cat: "locks", stock: 25, image: "🔒", isEmoji: true},
+    {id: 55, name: "Lock Acrimar", price: 100.00, cat: "locks", stock: 25, image: "🔒", isEmoji: true},
+    
+    // SPRAYS & CHEMICALS
+    {id: 56, name: "Abro Spray", price: 20.00, cat: "sprays", stock: 40, image: "💨", isEmoji: true},
+    {id: 57, name: "Dursban Big", price: 62.00, cat: "chemicals", stock: 30, image: "🧪", isEmoji: true},
+    {id: 58, name: "Dursban Small", price: 20.00, cat: "chemicals", stock: 40, image: "🧪", isEmoji: true},
+    {id: 59, name: "Weedicide", price: 46.00, cat: "chemicals", stock: 30, image: "🌿", isEmoji: true},
+    
+    // SAWS
+    {id: 60, name: "Saw 14''", price: 65.00, cat: "saws", stock: 15, image: "🪚", isEmoji: true},
+    {id: 61, name: "Saw 16''", price: 70.00, cat: "saws", stock: 15, image: "🪚", isEmoji: true},
+    {id: 62, name: "Saw 18''", price: 75.00, cat: "saws", stock: 15, image: "🪚", isEmoji: true},
+    {id: 63, name: "Saw 20''", price: 80.00, cat: "saws", stock: 15, image: "🪚", isEmoji: true},
+    {id: 64, name: "Saw 22''", price: 85.00, cat: "saws", stock: 15, image: "🪚", isEmoji: true},
+    {id: 65, name: "Saw 24''", price: 90.00, cat: "saws", stock: 15, image: "🪚", isEmoji: true},
+    {id: 66, name: "Hacksaw Frame Yellow", price: 35.00, cat: "saws", stock: 20, image: "🪚", isEmoji: true},
+    {id: 67, name: "Hacksaw Frame Orange", price: 40.00, cat: "saws", stock: 20, image: "🪚", isEmoji: true},
+    
+    // ROOFING SHEETS - UNIT
+    {id: 68, name: "Roofing Sheet Galvanized - Unit", price: 50.00, cat: "roofing-unit", stock: 100, image: "🏠", isEmoji: true},
+    {id: 69, name: "Roofing Sheet Aluzine - Unit", price: 55.00, cat: "roofing-unit", stock: 100, image: "🏠", isEmoji: true},
+    {id: 70, name: "Roofing Sheet (0.4) - Unit", price: 135.00, cat: "roofing-unit", stock: 80, image: "🏠", isEmoji: true},
+    {id: 71, name: "Roofing Sheet (0.3) Coloured - Unit", price: 70.00, cat: "roofing-unit", stock: 90, image: "🏠", isEmoji: true},
+    {id: 72, name: "Roofing Sheet Aluminum Rough - Unit", price: 135.00, cat: "roofing-unit", stock: 80, image: "🏠", isEmoji: true},
+    {id: 73, name: "Roofing Sheet Aluminum Smooth - Unit", price: 115.00, cat: "roofing-unit", stock: 85, image: "🏠", isEmoji: true},
+    
+    // ROOFING SHEETS - PACKET
+    {id: 74, name: "Roofing Sheet Galvanized Packet", price: 870.00, cat: "roofing-packet", stock: 20, image: "📦", isEmoji: true},
+    {id: 75, name: "Roofing Sheet (0.4) Packet", price: 2600.00, cat: "roofing-packet", stock: 15, image: "📦", isEmoji: true},
+    {id: 76, name: "Roofing Sheet (0.3) Coloured Packet", price: 1300.00, cat: "roofing-packet", stock: 18, image: "📦", isEmoji: true},
+    {id: 77, name: "Roofing Sheet Aluminum Rough Packet", price: 2600.00, cat: "roofing-packet", stock: 15, image: "📦", isEmoji: true},
+    {id: 78, name: "Roofing Sheet Aluminum Smooth Packet", price: 2200.00, cat: "roofing-packet", stock: 16, image: "📦", isEmoji: true},
+    
+    // SHOVELS
+    {id: 79, name: "Shovel Flat", price: 55.00, cat: "shovels", stock: 25, image: "⛏️", isEmoji: true},
+    {id: 80, name: "Shovel Loader", price: 55.00, cat: "shovels", stock: 25, image: "⛏️", isEmoji: true},
+    {id: 81, name: "Shovel Round", price: 55.00, cat: "shovels", stock: 25, image: "⛏️", isEmoji: true},
+    
+    // HOSES
+    {id: 82, name: "Water Hose Big", price: 220.00, cat: "hoses", stock: 15, image: "💧", isEmoji: true},
+    {id: 83, name: "Water Hose Small", price: 120.00, cat: "hoses", stock: 20, image: "💧", isEmoji: true},
+    
+    // CUTTING TOOLS
+    {id: 84, name: "Cutter", price: 42.00, cat: "cutting-tools", stock: 30, image: "🔪", isEmoji: true},
+    {id: 85, name: "Glass Cutter", price: 18.00, cat: "cutting-tools", stock: 30, image: "🔪", isEmoji: true},
+    {id: 86, name: "Scraper", price: 10.00, cat: "cutting-tools", stock: 40, image: "🔧", isEmoji: true},
+    
+    // PICKAXES
+    {id: 87, name: "Pickaxe Stick", price: 25.00, cat: "pickaxes", stock: 20, image: "⛏️", isEmoji: true},
+    {id: 88, name: "Pickaxe Metal", price: 130.00, cat: "pickaxes", stock: 15, image: "⛏️", isEmoji: true},
+    
+    // ELECTRODES
+    {id: 89, name: "Electrode Big", price: 90.00, cat: "electrodes", stock: 30, image: "⚡", isEmoji: true},
+    {id: 90, name: "Electrode Small", price: 50.00, cat: "electrodes", stock: 40, image: "⚡", isEmoji: true},
+    
+    // HEADPANS
+    {id: 91, name: "Headpan Black", price: 50.00, cat: "headpans", stock: 25, image: "🧺", isEmoji: true},
+    {id: 92, name: "Headpan Gold", price: 40.00, cat: "headpans", stock: 25, image: "🧺", isEmoji: true},
+    
+    // EKOBIT
+    {id: 93, name: "Ekobit Big - Per Yard", price: 15.00, cat: "ekobit", stock: 200, image: "📏", isEmoji: true},
+    {id: 94, name: "Ekobit Big Bundle (17 yards)", price: 250.00, cat: "ekobit", stock: 30, image: "📦", isEmoji: true},
+    {id: 95, name: "Ekobit Small - Per Yard", price: 10.00, cat: "ekobit", stock: 200, image: "📏", isEmoji: true},
+    {id: 96, name: "Ekobit Small Bundle (20 yards)", price: 200.00, cat: "ekobit", stock: 35, image: "📦", isEmoji: true},
+    
+    // WIRE MESH
+    {id: 97, name: "Wire Mesh Small Green - Per Yard", price: 15.00, cat: "mesh", stock: 150, image: "🕸️", isEmoji: true},
+    {id: 98, name: "Wire Mesh Small Green Bundle (20 yards)", price: 300.00, cat: "mesh", stock: 25, image: "📦", isEmoji: true},
+    {id: 99, name: "Wire Mesh Small Ash - Per Yard", price: 15.00, cat: "mesh", stock: 150, image: "🕸️", isEmoji: true},
+    {id: 100, name: "Wire Mesh Small Ash Bundle (20 yards)", price: 300.00, cat: "mesh", stock: 25, image: "📦", isEmoji: true},
+    {id: 101, name: "Wire Mesh Big - Per Yard", price: 20.00, cat: "mesh", stock: 120, image: "🕸️", isEmoji: true},
+    {id: 102, name: "Wire Mesh Big Bundle (12.5 yards)", price: 250.00, cat: "mesh", stock: 20, image: "📦", isEmoji: true},
+    
+    // WIRES & CHAINS
+    {id: 103, name: "Binding Wire", price: 60.00, cat: "wires", stock: 40, image: "🔗", isEmoji: true},
+    {id: 104, name: "Chain Small", price: 0.00, cat: "wires", stock: 10, image: "⛓️", isEmoji: true},
+    {id: 105, name: "Chain Big", price: 0.00, cat: "wires", stock: 10, image: "⛓️", isEmoji: true},
+    
+    // WHEELBARROWS
+    {id: 106, name: "Wheelbarrow KOL", price: 540.00, cat: "wheelbarrows", stock: 10, image: "🛞", isEmoji: true},
+    
+    // DISCS
+    {id: 107, name: "Grinding Disc", price: 35.00, cat: "discs", stock: 50, image: "💿", isEmoji: true},
+    {id: 108, name: "Cutting Disc", price: 25.00, cat: "discs", stock: 60, image: "💿", isEmoji: true},
+    
+    // SPANNERS
+    {id: 109, name: "Spanner 10''", price: 10.00, cat: "spanners", stock: 30, image: "🔧", isEmoji: true},
+    {id: 110, name: "Spanner 12''", price: 12.00, cat: "spanners", stock: 30, image: "🔧", isEmoji: true},
+    {id: 111, name: "Spanner Flat Big", price: 0.00, cat: "spanners", stock: 20, image: "🔧", isEmoji: true},
+    {id: 112, name: "Spanner Flat Small", price: 0.00, cat: "spanners", stock: 20, image: "🔧", isEmoji: true},
+    
+    // LOUVER GLASS
+    {id: 113, name: "Louver Glass Blade 27 Pcs - Unit", price: 12.00, cat: "glass", stock: 200, image: "🪟", isEmoji: true},
+    {id: 114, name: "Louver Glass Blade 27 Pcs Box (27 pcs)", price: 350.00, cat: "glass", stock: 20, image: "📦", isEmoji: true},
+    {id: 115, name: "Louver Glass Blade 32 Pcs - Unit", price: 11.00, cat: "glass", stock: 200, image: "🪟", isEmoji: true},
+    {id: 116, name: "Louver Glass Blade 32 Pcs Box (32 pcs)", price: 350.00, cat: "glass", stock: 20, image: "📦", isEmoji: true}
+];
+
+// ============================================
+// INITIALIZE WITH PERSISTENT DATA
+// ============================================
+function initializeData() {
+    // Load users
+    const savedUsers = localStorage.getItem(STORAGE_KEYS.USERS);
+    if (savedUsers) {
+        users = JSON.parse(savedUsers);
+    } else {
+        users = [
+            {id: 1, name: "Administrator", username: "admin", password: "admin123", role: "admin"},
+            {id: 2, name: "John Doe", username: "cashier", password: "cashier123", role: "cashier"}
+        ];
+        saveUsers();
+    }
+
+    // Load products
+    const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+    if (savedProducts) {
+        products = JSON.parse(savedProducts);
+    } else {
+        products = DEFAULT_PRODUCTS;
+        saveProducts();
+    }
+
+    // Load sales
+    const savedSales = localStorage.getItem(STORAGE_KEYS.SALES);
+    if (savedSales) {
+        sales = JSON.parse(savedSales);
+    }
+
+    // Load cart
+    const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+    }
+
+    // Load settings
+    const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+    if (savedSettings) {
+        const settings = JSON.parse(savedSettings);
+        lowStockThreshold = settings.lowStockThreshold || 5;
+    }
+    
+    // Load logo
+    const savedLogo = localStorage.getItem(STORAGE_KEYS.LOGO);
+    if (savedLogo) {
+        updateLogoDisplay(savedLogo);
+    }
+}
+
+// ============================================
+// LOGO FUNCTIONS
+// ============================================
+function updateLogoDisplay(logoData) {
+    const authLogoDisplay = document.getElementById('authLogoDisplay');
+    if (authLogoDisplay) {
+        authLogoDisplay.innerHTML = `<img src="${logoData}" class="auth-logo-image" alt="Company Logo">`;
+    }
+    
+    const sidebarLogoDisplay = document.getElementById('sidebarLogoDisplay');
+    if (sidebarLogoDisplay) {
+        sidebarLogoDisplay.innerHTML = `<img src="${logoData}" class="logo-image" alt="Company Logo">`;
+    }
+}
+
+function handleAuthLogoUpload(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const logoData = e.target.result;
+            updateLogoDisplay(logoData);
+            localStorage.setItem(STORAGE_KEYS.LOGO, logoData);
+            showToast('Logo updated successfully!', 'success');
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function handleSidebarLogoUpload(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const logoData = e.target.result;
+            updateLogoDisplay(logoData);
+            localStorage.setItem(STORAGE_KEYS.LOGO, logoData);
+            showToast('Logo updated successfully!', 'success');
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+// ============================================
+// PERSISTENCE FUNCTIONS
+// ============================================
+function saveUsers() {
+    localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+}
+
+function saveProducts() {
+    localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+    broadcastUpdate('products');
+}
+
+function saveSales() {
+    localStorage.setItem(STORAGE_KEYS.SALES, JSON.stringify(sales));
+    broadcastUpdate('sales');
+}
+
+function saveCart() {
+    localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+}
+
+function saveSettings() {
+    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({ lowStockThreshold }));
+}
+
+// ============================================
+// REAL-TIME SYNC FUNCTIONS
+// ============================================
+let syncTimer = null;
+let lastUpdate = localStorage.getItem(STORAGE_KEYS.LAST_UPDATE) || Date.now();
+
+function showSyncIndicator(type = 'syncing') {
+    const indicator = document.getElementById('syncIndicator');
+    indicator.className = `sync-indicator ${type}`;
+    
+    if (type === 'syncing') {
+        indicator.innerHTML = '<i class="fas fa-sync fa-spin me-2"></i>Syncing...';
+        indicator.style.display = 'block';
+    } else if (type === 'success') {
+        indicator.innerHTML = '<i class="fas fa-check-circle me-2"></i>Data Synced';
+        indicator.style.display = 'block';
+        setTimeout(() => indicator.style.display = 'none', 2000);
+    }
+}
+
+function broadcastUpdate(type) {
+    lastUpdate = Date.now();
+    localStorage.setItem(STORAGE_KEYS.LAST_UPDATE, lastUpdate.toString());
+}
+
+function checkForUpdates() {
+    const storedLastUpdate = localStorage.getItem(STORAGE_KEYS.LAST_UPDATE);
+    if (storedLastUpdate && parseInt(storedLastUpdate) > lastUpdate) {
+        showSyncIndicator('syncing');
+        setTimeout(() => {
+            loadLatestData();
+            showSyncIndicator('success');
+        }, 500);
+    }
+}
+
+function loadLatestData() {
+    const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+    if (savedProducts) products = JSON.parse(savedProducts);
+    
+    const savedSales = localStorage.getItem(STORAGE_KEYS.SALES);
+    if (savedSales) sales = JSON.parse(savedSales);
+    
+    const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+    if (savedSettings) {
+        const settings = JSON.parse(savedSettings);
+        lowStockThreshold = settings.lowStockThreshold || 5;
+    }
+    
+    lastUpdate = parseInt(localStorage.getItem(STORAGE_KEYS.LAST_UPDATE)) || Date.now();
+    
+    if (currentUser) {
+        render();
+        updateCart();
+        checkLowStock();
+        
+        if (currentUser.role === 'admin') {
+            if (document.getElementById('inventoryTab')?.style.display === 'block') renderInventory();
+            if (document.getElementById('reportsTab')?.style.display === 'block') generateReport();
+            if (document.getElementById('manageTab')?.style.display === 'block') renderManageProducts();
+        }
+    }
+}
+
+function setupRealtimeSync() {
+    syncTimer = setInterval(checkForUpdates, 2000);
+    window.addEventListener('storage', function(e) {
+        if (e.key === STORAGE_KEYS.PRODUCTS || e.key === STORAGE_KEYS.SALES || e.key === STORAGE_KEYS.LAST_UPDATE) {
+            loadLatestData();
+        }
+    });
+}
+
+// ============================================
+// AUTHENTICATION FUNCTIONS
+// ============================================
+function switchAuthTab(tab) {
+    document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+    
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.auth-tab')[tab === 'login' ? 0 : 1].classList.add('active');
+}
+
+function handleLogin(event) {
+    event.preventDefault();
+    
+    const username = document.getElementById('loginUsername').value;
+    const password = document.getElementById('loginPassword').value;
+    
+    const user = users.find(u => u.username === username && u.password === password);
+    
+    if (user) {
+        currentUser = user;
+        
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('mainApp').style.display = 'block';
+        
+        document.getElementById('roleDisplay').textContent = user.role.toUpperCase();
+        document.getElementById('roleDisplay').className = user.role === 'admin' ? 'role-badge role-admin' : 'role-badge role-cashier';
+        
+        document.getElementById('currentUserName').textContent = user.name;
+        document.getElementById('currentUserRole').textContent = user.role.toUpperCase();
+        
+        // Show/hide admin tabs
+        const showTabs = user.role === 'admin';
+        ['reportsTabBtn', 'inventoryTabBtn', 'manageTabBtn'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = showTabs ? 'block' : 'none';
+        });
+        
+        // Update cashier select
+        const cashierSelect = document.getElementById('cashierName');
+        cashierSelect.innerHTML = '';
+        users.forEach(u => {
+            const option = document.createElement('option');
+            option.value = u.name;
+            option.textContent = u.name;
+            if (u.id === user.id) option.selected = true;
+            cashierSelect.appendChild(option);
+        });
+        
+        render();
+        updateCart();
+        checkLowStock();
+        setupRealtimeSync();
+        
+        showToast(`Welcome, ${user.name}!`, 'success');
+    } else {
+        alert('Invalid username or password!');
+    }
+}
+
+function handleSignup(event) {
+    event.preventDefault();
+    
+    const name = document.getElementById('signupName').value;
+    const username = document.getElementById('signupUsername').value;
+    const password = document.getElementById('signupPassword').value;
+    const role = document.getElementById('signupRole').value;
+    
+    if (users.some(u => u.username === username)) {
+        alert('Username already exists! Please choose another.');
+        return;
+    }
+    
+    const newUser = {
+        id: users.length + 1,
+        name: name,
+        username: username,
+        password: password,
+        role: role
+    };
+    
+    users.push(newUser);
+    saveUsers();
+    
+    currentUser = newUser;
+    
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('mainApp').style.display = 'block';
+    
+    document.getElementById('roleDisplay').textContent = newUser.role.toUpperCase();
+    document.getElementById('roleDisplay').className = newUser.role === 'admin' ? 'role-badge role-admin' : 'role-badge role-cashier';
+    
+    document.getElementById('currentUserName').textContent = newUser.name;
+    document.getElementById('currentUserRole').textContent = newUser.role.toUpperCase();
+    
+    const showTabs = newUser.role === 'admin';
+    ['reportsTabBtn', 'inventoryTabBtn', 'manageTabBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = showTabs ? 'block' : 'none';
+    });
+    
+    const cashierSelect = document.getElementById('cashierName');
+    cashierSelect.innerHTML = '';
+    users.forEach(u => {
+        const option = document.createElement('option');
+        option.value = u.name;
+        option.textContent = u.name;
+        if (u.id === newUser.id) option.selected = true;
+        cashierSelect.appendChild(option);
+    });
+    
+    render();
+    updateCart();
+    checkLowStock();
+    setupRealtimeSync();
+    
+    showToast(`Welcome, ${newUser.name}!`, 'success');
+}
+
+function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        if (syncTimer) clearInterval(syncTimer);
+        currentUser = null;
+        document.getElementById('loginPage').style.display = 'flex';
+        document.getElementById('mainApp').style.display = 'none';
+        
+        // Clear forms
+        ['loginUsername', 'loginPassword', 'signupName', 'signupUsername', 'signupPassword'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+        });
+    }
+}
+
+// ============================================
+// PRODUCT RENDERING
+// ============================================
+function render() {
+    try {
+        let filtered = products;
+        
+        if (currentCategory !== "all") {
+            filtered = products.filter(p => p.cat === currentCategory);
+        }
+        
+        if (searchTerm) {
+            const term = searchTerm.toLowerCase();
+            filtered = filtered.filter(p => p.name.toLowerCase().includes(term));
+        }
+        
+        const container = document.getElementById("product-list");
+        if (!container) return;
+        
+        if (filtered.length === 0) {
+            container.innerHTML = `<div class="col-12 text-center py-5"><i class="fas fa-box-open fa-3x text-muted"></i><p class="mt-2">No products found</p></div>`;
+            return;
+        }
+        
+        let html = '';
+        filtered.forEach(p => {
+            let stockStatus = "stock-normal";
+            let stockText = `${p.stock} in stock`;
+            if (p.stock <= 2) {
+                stockStatus = "stock-critical";
+                stockText += ` ⚠️ Low!`;
+            } else if (p.stock <= lowStockThreshold) {
+                stockStatus = "stock-low";
+                stockText += ` ⚠️ Low`;
+            }
+            
+            let imageHtml = p.isEmoji ? 
+                `<div class="default-product-icon">${p.image}</div>` : 
+                `<img src="${p.image}" class="product-img" alt="${p.name}" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'default-product-icon\'>📦</div>';">`;
+            
+            html += `
+            <div class="col-md-4 mb-3">
+                <div class="card product-card ${p.stock <= 0 ? 'disabled' : ''}" onclick="addToCart(${p.id})">
+                    ${imageHtml}
+                    <div class="card-body p-2">
+                        <h6 class="mb-1">${p.name}</h6>
+                        <p class="text-success fw-bold mb-1">GH₵ ${p.price}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="stock-badge ${stockStatus}"><i class="fas fa-box me-1"></i>${stockText}</span>
+                            ${p.stock > 0 ?
+                                `<button class="btn btn-sm btn-primary" onclick="event.stopPropagation();addToCart(${p.id})">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>` :
+                                `<span class="text-danger small">Out of Stock</span>`
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        });
+        
+        container.innerHTML = html;
+        updateStockAlerts();
+    } catch (e) {
+        console.error("Error rendering:", e);
+    }
+}
+
+// ============================================
+// CART FUNCTIONS
+// ============================================
+function addToCart(id) {
+    try {
+        const p = products.find(x => x.id == id);
+        if (!p) return;
+        
+        if (p.stock <= 0) {
+            showToast(`❌ ${p.name} is out of stock!`, "error");
+            return;
+        }
+        
+        const exist = cart.find(x => x.id == id);
+        
+        if (exist) {
+            if (exist.qty >= p.stock) {
+                showToast(`⚠️ Only ${p.stock} ${p.name} available!`, "warning");
+                return;
+            }
+            exist.qty++;
+        } else {
+            cart.push({id: p.id, name: p.name, price: p.price, qty: 1});
+        }
+        
+        saveCart();
+        showToast(`✅ ${p.name} added`, "success");
+    } catch (e) {
+        console.error("Error adding to cart:", e);
+    }
+}
+
+function removeFromCart(id) {
+    const index = cart.findIndex(x => x.id == id);
+    if (index !== -1) {
+        const item = cart[index];
+        cart.splice(index, 1);
+        saveCart();
+        showToast(`❌ ${item.name} removed`, "info");
+    }
+}
+
+function updateCartQty(id, change) {
+    const item = cart.find(x => x.id == id);
+    const product = products.find(x => x.id == id);
+    if (item && product) {
+        const newQty = item.qty + change;
+        if (newQty > product.stock) {
+            showToast(`⚠️ Only ${product.stock} available!`, "warning");
+            return;
+        }
+        if (newQty <= 0) {
+            removeFromCart(id);
+        } else {
+            item.qty = newQty;
+            saveCart();
+        }
+    }
+}
+
+function updateCartDirectQty(id, newQty) {
+    const item = cart.find(x => x.id == id);
+    const product = products.find(x => x.id == id);
+    
+    newQty = parseInt(newQty);
+    if (isNaN(newQty) || newQty < 0) return;
+    
+    if (item && product) {
+        if (newQty === 0) {
+            removeFromCart(id);
+        } else if (newQty <= product.stock) {
+            item.qty = newQty;
+            saveCart();
+        } else {
+            showToast(`⚠️ Only ${product.stock} available!`, "warning");
+            item.qty = product.stock;
+            saveCart();
+        }
+    }
+}
+
+function saveCart() {
+    localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+    updateCart();
+}
+
+function updateCart() {
+    try {
+        let html = "";
+        let subtotal = 0;
+        let itemCount = 0;
+        
+        if (cart.length === 0) {
+            html = `<div class="text-center text-muted py-3"><i class="fas fa-shopping-cart fa-2x"></i><p class="mt-1">Cart is empty</p></div>`;
+        } else {
+            cart.forEach(i => {
+                subtotal += i.price * i.qty;
+                itemCount += i.qty;
+                html += `
+                <div class="cart-item">
+                    <div class="d-flex justify-content-between">
+                        <span><b>${i.name}</b></span>
+                        <span class="text-danger" style="cursor:pointer" onclick="removeFromCart(${i.id})"><i class="fas fa-times"></i></span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-1">
+                        <div class="d-flex align-items-center gap-2">
+                            <button class="btn btn-sm btn-outline-secondary" onclick="updateCartQty(${i.id},-1)">-</button>
+                            <input type="number" class="form-control form-control-sm" style="width: 60px; text-align: center;" value="${i.qty}" min="0" max="${products.find(p => p.id == i.id)?.stock || 99}" onchange="updateCartDirectQty(${i.id}, this.value)">
+                            <button class="btn btn-sm btn-outline-primary" onclick="updateCartQty(${i.id},1)">+</button>
+                        </div>
+                        <span class="fw-bold">GH₵ ${(i.price * i.qty).toFixed(2)}</span>
+                    </div>
+                </div>`;
+            });
+        }
+        
+        document.getElementById("cart-items").innerHTML = html;
+        document.getElementById("itemCount").innerText = itemCount;
+        
+        const subtotalAmt = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+        const tax = 0;
+        const discount = parseFloat(document.getElementById("discount").value) || 0;
+        const shipping = parseFloat(document.getElementById("shipping").value) || 0;
+        
+        let total = subtotalAmt + tax - discount + shipping;
+        
+        if (document.getElementById("roundoff").checked) {
+            total = Math.round(total);
+        }
+        
+        document.getElementById("subtotal").innerText = subtotalAmt.toFixed(2);
+        document.getElementById("tax").innerText = tax.toFixed(2);
+        document.getElementById("disc").innerText = discount.toFixed(2);
+        document.getElementById("ship").innerText = shipping.toFixed(2);
+        document.getElementById("total").innerText = total.toFixed(2);
+        
+        calculateChange();
+    } catch (e) {
+        console.error("Error updating cart:", e);
+    }
+}
+
+// ============================================
+// PAYMENT FUNCTIONS
+// ============================================
+function calculateChange() {
+    const total = parseFloat(document.getElementById("total").innerText) || 0;
+    const received = parseFloat(document.getElementById("amountReceived").value) || 0;
+    const change = received - total;
+    
+    const changeEl = document.getElementById("changeAmount");
+    if (change >= 0) {
+        changeEl.innerHTML = `GH₵ ${change.toFixed(2)}`;
+        changeEl.className = "change-positive";
+        document.querySelector("button[onclick='placeOrder()']").disabled = false;
+    } else {
+        changeEl.innerHTML = `GH₵ 0.00 (Short: GH₵ ${Math.abs(change).toFixed(2)})`;
+        changeEl.className = "change-negative";
+        document.querySelector("button[onclick='placeOrder()']").disabled = true;
+    }
+}
+
+function clearCart() {
+    if (confirm("Clear all items from cart?")) {
+        cart = [];
+        saveCart();
+    }
+}
+
+// Payment method selection
+document.querySelectorAll(".payment-btn").forEach(btn => {
+    btn.onclick = () => {
+        document.querySelectorAll(".payment-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        paymentMethod = btn.dataset.pay;
+    };
+});
+
+// ============================================
+// PLACE ORDER
+// ============================================
+function placeOrder() {
+    try {
+        if (cart.length == 0) {
+            alert("Cart is empty!");
+            return;
+        }
+        
+        const total = parseFloat(document.getElementById("total").innerText);
+        const received = parseFloat(document.getElementById("amountReceived").value) || 0;
+        
+        if (received < total) {
+            alert(`❌ Insufficient payment! Need GH₵ ${(total - received).toFixed(2)} more`);
+            return;
+        }
+        
+        // Check stock
+        for (let item of cart) {
+            const product = products.find(p => p.id == item.id);
+            if (!product || product.stock < item.qty) {
+                alert(`❌ Only ${product ? product.stock : 0} ${item.name} available!`);
+                return;
+            }
+        }
+        
+        const change = received - total;
+        const cashier = document.getElementById("cashierName").value;
+        
+        // Update stock
+        cart.forEach(item => {
+            const product = products.find(p => p.id == item.id);
+            if (product) product.stock -= item.qty;
+        });
+        
+        // Generate receipt
+        let receipt = "╔════════════════════════╗\n";
+        receipt += "     KOBBY SUPPLIES     \n";
+        receipt += "╚════════════════════════╝\n";
+        receipt += "📍 Building Materials\n";
+        receipt += "📞 024 XXX XXXX\n";
+        receipt += "════════════════════════\n";
+        receipt += `Cashier: ${cashier}\n`;
+        receipt += `Customer: ${document.getElementById("customer").value}\n`;
+        receipt += `Payment: ${paymentMethod}\n`;
+        receipt += "════════════════════════\n";
+        receipt += "ITEMS:\n";
+        
+        cart.forEach(i => {
+            receipt += `${i.name} x${i.qty} = GH₵ ${(i.price * i.qty).toFixed(2)}\n`;
+        });
+        
+        receipt += "════════════════════════\n";
+        receipt += `Subtotal: GH₵ ${document.getElementById("subtotal").innerText}\n`;
+        receipt += `Tax: GH₵ ${document.getElementById("tax").innerText}\n`;
+        receipt += `Discount: GH₵ ${document.getElementById("disc").innerText}\n`;
+        receipt += `Delivery: GH₵ ${document.getElementById("ship").innerText}\n`;
+        receipt += "────────────────────\n";
+        receipt += `TOTAL: GH₵ ${total.toFixed(2)}\n`;
+        receipt += "────────────────────\n";
+        receipt += `Amount Paid: GH₵ ${received.toFixed(2)}\n`;
+        receipt += `Change: GH₵ ${change.toFixed(2)}\n`;
+        receipt += "════════════════════════\n";
+        receipt += `Time: ${new Date().toLocaleString()}\n`;
+        receipt += "Thank you for shopping!\n";
+        
+        document.getElementById("receiptBox").innerText = receipt;
+        
+        const modal = new bootstrap.Modal(document.getElementById("receiptModal"));
+        modal.show();
+        
+        // Save sale
+        sales.push({
+            date: new Date().toISOString(),
+            cashier: cashier,
+            cart: [...cart],
+            total: total,
+            subtotal: parseFloat(document.getElementById("subtotal").innerText),
+            tax: parseFloat(document.getElementById("tax").innerText),
+            discount: parseFloat(document.getElementById("disc").innerText),
+            shipping: parseFloat(document.getElementById("ship").innerText),
+            paid: received,
+            change: change,
+            paymentMethod: paymentMethod,
+            customer: document.getElementById("customer").value
+        });
+        
+        saveSales();
+        saveProducts();
+        
+        document.getElementById("amountReceived").value = "";
+        cart = [];
+        saveCart();
+        
+        render();
+        updateStockAlerts();
+        
+        showToast("✅ Order placed successfully!", "success");
+    } catch (e) {
+        console.error("Error placing order:", e);
+        alert("Could not place order. Please try again.");
+    }
+}
+
+// ============================================
+// STOCK MANAGEMENT FUNCTIONS
+// ============================================
+function checkLowStock() {
+    const lowStock = products.filter(p => p.stock <= lowStockThreshold && p.stock > 0);
+    const criticalStock = products.filter(p => p.stock <= 2 && p.stock > 0);
+    const outOfStock = products.filter(p => p.stock <= 0);
+    
+    const banner = document.getElementById("lowStockBanner");
+    let message = "";
+    
+    if (outOfStock.length > 0) {
+        message += `${outOfStock.length} item(s) out of stock! `;
+        banner.style.display = "block";
+        banner.style.background = "#dc3545";
+    } else if (criticalStock.length > 0) {
+        message += `⚠️ CRITICAL: ${criticalStock.length} item(s) very low! `;
+        banner.style.display = "block";
+        banner.style.background = "#ffc107";
+        banner.style.color = "#000";
+    } else if (lowStock.length > 0) {
+        message += `⚠️ ${lowStock.length} item(s) low on stock`;
+        banner.style.display = "block";
+        banner.style.background = "#17a2b8";
+    } else {
+        banner.style.display = "none";
+    }
+    
+    document.getElementById("lowStockMessage").innerText = message;
+    
+    const summary = document.getElementById("stockSummary");
+    summary.innerHTML = `
+        <div class="text-white-50">
+            <p class="mb-1">In Stock: ${products.reduce((a, b) => a + b.stock, 0)}</p>
+            <p class="mb-1">Low Stock: ${lowStock.length}</p>
+            <p class="mb-1">Out: ${outOfStock.length}</p>
+        </div>
+    `;
+}
+
+function updateStockAlerts() {
+    checkLowStock();
+    if (currentUser && currentUser.role === "admin") {
+        if (document.getElementById('inventoryTab')?.style.display === 'block') renderInventory();
+    }
+}
+
+// ============================================
+// GET TODAY'S SALES FOR PRODUCT
+// ============================================
+function getTodaySalesForProduct(productId) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    
+    let totalSold = 0;
+    
+    sales.forEach(sale => {
+        const saleDate = new Date(sale.date);
+        if (saleDate >= today && saleDate < tomorrow) {
+            const item = sale.cart?.find(i => i.id == productId);
+            if (item) totalSold += item.qty;
+        }
+    });
+    
+    return totalSold;
+}
+
+// ============================================
+// IMAGE UPLOAD HANDLING
+// ============================================
+function handleImageUpload(event) {
+    const file = event.target.files[0];
+    if (file) {
+        document.getElementById('imageFileName').textContent = file.name;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const preview = document.getElementById('imagePreview');
+            preview.src = e.target.result;
+            preview.classList.add('show');
+            document.getElementById('newProductImage').value = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+// ============================================
+// EDIT IMAGE UPLOAD HANDLING
+// ============================================
+function handleEditImageUpload(event) {
+    const file = event.target.files[0];
+    if (file) {
+        document.getElementById('editImageFileName').textContent = file.name;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const preview = document.getElementById('editImagePreviewImg');
+            preview.src = e.target.result;
+            preview.classList.add('show');
+            
+            const mainPreview = document.getElementById('editImagePreview');
+            if (mainPreview) {
+                mainPreview.innerHTML = '';
+                mainPreview.style.background = 'transparent';
+                mainPreview.style.display = 'flex';
+                mainPreview.style.alignItems = 'center';
+                mainPreview.style.justifyContent = 'center';
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.style.width = '100%';
+                img.style.height = '100%';
+                img.style.objectFit = 'cover';
+                mainPreview.appendChild(img);
+            }
+            
+            document.getElementById('editProductImage').value = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+// ============================================
+// PRODUCT MANAGEMENT
+// ============================================
+function showAddProductForm() {
+    document.getElementById('addProductForm').classList.add('show');
+}
+
+function hideAddProductForm() {
+    document.getElementById('addProductForm').classList.remove('show');
+    document.getElementById('newProductName').value = '';
+    document.getElementById('newProductPrice').value = '';
+    document.getElementById('newProductStock').value = '';
+    document.getElementById('newProductImage').value = '';
+    document.getElementById('imageFileName').textContent = 'No file chosen';
+    document.getElementById('imagePreview').classList.remove('show');
+    document.getElementById('productImageFile').value = '';
+}
+
+function addNewProduct() {
+    try {
+        const name = document.getElementById('newProductName').value;
+        const price = parseFloat(document.getElementById('newProductPrice').value);
+        const stock = parseInt(document.getElementById('newProductStock').value);
+        const category = document.getElementById('newProductCategory').value;
+        let image = document.getElementById('newProductImage').value;
+        
+        if (!name || !price || !stock) {
+            alert('Please fill all required fields');
+            return;
+        }
+        
+        if (!image) {
+            const categoryEmojis = {
+                'tapes': '🎀', 'hinges': '🚪', 'bolts': '🔒', 'nails-pound': '🔨',
+                'nails-box': '📦', 'nails-special': '🔨', 'hammers': '🔨', 'measuring': '📏',
+                'nets': '🦟', 'sandpaper': '📄', 'brushes': '🖌️', 'locks': '🔒',
+                'sprays': '💨', 'chemicals': '🧪', 'saws': '🪚', 'roofing-unit': '🏠',
+                'roofing-packet': '📦', 'shovels': '⛏️', 'hoses': '💧', 'cutting-tools': '🔪',
+                'pickaxes': '⛏️', 'electrodes': '⚡', 'headpans': '🧺', 'ekobit': '📏',
+                'mesh': '🕸️', 'wires': '🔗', 'wheelbarrows': '🛞', 'discs': '💿',
+                'spanners': '🔧', 'glass': '🪟'
+            };
+            image = categoryEmojis[category] || '📦';
+        }
+        
+        const newId = Math.max(...products.map(p => p.id), 0) + 1;
+        
+        const newProduct = {
+            id: newId,
+            name: name,
+            price: price,
+            cat: category,
+            stock: stock
+        };
+        
+        if (image.startsWith('data:image')) {
+            newProduct.image = image;
+            newProduct.isEmoji = false;
+        } else {
+            newProduct.image = image;
+            newProduct.isEmoji = true;
+        }
+        
+        products.push(newProduct);
+        saveProducts();
+        hideAddProductForm();
+        renderManageProducts();
+        render();
+        showToast(`✅ New product "${name}" added!`, 'success');
+    } catch (e) {
+        console.error("Error adding product:", e);
+        alert("Could not add product. Please try again.");
+    }
+}
+
+function editProduct(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+    
+    document.getElementById('editProductId').value = product.id;
+    document.getElementById('editProductName').value = product.name;
+    document.getElementById('editProductCategory').value = product.cat;
+    document.getElementById('editProductPrice').value = product.price;
+    document.getElementById('editProductStock').value = product.stock;
+    
+    // Reset file input
+    document.getElementById('editImageFileName').textContent = 'No file chosen';
+    document.getElementById('editImagePreviewImg').classList.remove('show');
+    document.getElementById('editProductImage').value = '';
+    
+    // Show current image
+    const previewContainer = document.getElementById('editImagePreview');
+    if (previewContainer) {
+        previewContainer.innerHTML = '';
+        previewContainer.style.background = '#f0f9f0';
+        previewContainer.style.display = 'flex';
+        previewContainer.style.alignItems = 'center';
+        previewContainer.style.justifyContent = 'center';
+        
+        if (product.isEmoji) {
+            previewContainer.innerHTML = `<div style="font-size: 48px;">${product.image}</div>`;
+        } else {
+            const img = document.createElement('img');
+            img.src = product.image;
+            img.style.width = '100%';
+            img.style.height = '100%';
+            img.style.objectFit = 'cover';
+            previewContainer.appendChild(img);
+        }
+    }
+    
+    const modal = new bootstrap.Modal(document.getElementById('editProductModal'));
+    modal.show();
+}
+
+function saveProductEdit() {
+    try {
+        const id = parseInt(document.getElementById('editProductId').value);
+        const product = products.find(p => p.id === id);
+        
+        if (product) {
+            product.name = document.getElementById('editProductName').value;
+            product.cat = document.getElementById('editProductCategory').value;
+            product.price = parseFloat(document.getElementById('editProductPrice').value);
+            product.stock = parseInt(document.getElementById('editProductStock').value);
+            
+            const newImage = document.getElementById('editProductImage').value;
+            if (newImage) {
+                product.image = newImage;
+                product.isEmoji = false;
+            }
+            
+            saveProducts();
+            
+            // Refresh all views
+            render();
+            renderManageProducts();
+            
+            if (currentUser?.role === 'admin' && document.getElementById('inventoryTab')?.style.display === 'block') {
+                renderInventory();
+            }
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('editProductModal'));
+            modal.hide();
+            
+            showToast(`✅ Product "${product.name}" updated!`, 'success');
+            
+            // Clear file input
+            document.getElementById('editProductImageFile').value = '';
+            document.getElementById('editImageFileName').textContent = 'No file chosen';
+            document.getElementById('editImagePreviewImg').classList.remove('show');
+            document.getElementById('editProductImage').value = '';
+        }
+    } catch (e) {
+        console.error("Error saving product edit:", e);
+        alert("Could not save changes. Please try again.");
+    }
+}
+
+function renderManageProducts() {
+    try {
+        const search = document.getElementById('manageSearch')?.value.toLowerCase() || '';
+        const category = document.getElementById('manageCategory')?.value || 'all';
+        
+        const filtered = products.filter(p => {
+            const matchSearch = p.name.toLowerCase().includes(search);
+            const matchCategory = category === 'all' || p.cat === category;
+            return matchSearch && matchCategory;
+        });
+        
+        let html = '';
+        filtered.forEach(p => {
+            let statusClass = '';
+            let statusText = '';
+            
+            if (p.stock <= 0) {
+                statusClass = 'bg-danger';
+                statusText = 'Out of Stock';
+            } else if (p.stock <= 2) {
+                statusClass = 'bg-danger';
+                statusText = 'Critical';
+            } else if (p.stock <= lowStockThreshold) {
+                statusClass = 'bg-warning';
+                statusText = 'Low';
+            } else {
+                statusClass = 'bg-success';
+                statusText = 'Good';
+            }
+            
+            const soldToday = getTodaySalesForProduct(p.id);
+            
+            html += `
+            <tr>
+                <td><strong>${p.name}</strong></td>
+                <td>${p.cat}</td>
+                <td>GH₵ ${p.price}</td>
+                <td>${p.stock}</td>
+                <td><span class="badge bg-info">${soldToday}</span></td>
+                <td><span class="badge ${statusClass}">${statusText}</span></td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="action-btn edit" onclick="editProduct(${p.id})" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn restock" onclick="quickRestock(${p.id})" title="Restock +10">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="action-btn delete" onclick="deleteProduct(${p.id})" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>`;
+        });
+        
+        document.getElementById('manageProductsTable').innerHTML = html;
+    } catch (e) {
+        console.error("Error rendering manage products:", e);
+    }
+}
+
+function filterManageProducts() {
+    renderManageProducts();
+}
+
+function quickRestock(id) {
+    const product = products.find(p => p.id == id);
+    if (product) {
+        product.stock += 10;
+        saveProducts();
+        renderManageProducts();
+        render();
+        showToast(`✅ Restocked ${product.name} with 10 units`, 'success');
+    }
+}
+
+function deleteProduct(id) {
+    if (confirm('Are you sure you want to delete this product?')) {
+        products = products.filter(p => p.id != id);
+        saveProducts();
+        renderManageProducts();
+        render();
+        showToast('✅ Product deleted', 'success');
+    }
+}
+
+function bulkRestockAll() {
+    let count = 0;
+    products.forEach(p => {
+        if (p.stock <= lowStockThreshold) {
+            p.stock += 10;
+            count++;
+        }
+    });
+    saveProducts();
+    renderManageProducts();
+    render();
+    showToast(`✅ Restocked ${count} products`, 'success');
+}
+
+function exportProducts() {
+    let csv = 'Name,Category,Price,Stock\n';
+    products.forEach(p => {
+        csv += `${p.name},${p.cat},${p.price},${p.stock}\n`;
+    });
+    
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `products_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+}
+
+// ============================================
+// INVENTORY FUNCTIONS
+// ============================================
+function renderInventory() {
+    if (!currentUser || currentUser.role !== "admin") return;
+    
+    let html = "";
+    const threshold = document.getElementById("lowStockThreshold")?.value || 5;
+    products.forEach(p => {
+        let status = "";
+        if (p.stock <= 0) status = '<span class="badge bg-danger">Out of Stock</span>';
+        else if (p.stock <= 2) status = '<span class="badge bg-danger">Critical</span>';
+        else if (p.stock <= threshold) status = '<span class="badge bg-warning">Low</span>';
+        else status = '<span class="badge bg-success">Good</span>';
+        
+        const soldToday = getTodaySalesForProduct(p.id);
+        
+        html += `
+        <tr>
+            <td>${p.name}</td>
+            <td>${p.cat}</td>
+            <td><input type="number" class="form-control form-control-sm" style="width:80px" value="${p.stock}" min="0" onchange="updateStock(${p.id},this.value)"></td>
+            <td><span class="badge bg-info">${soldToday}</span></td>
+            <td>${status}</td>
+            <td><button class="btn btn-sm btn-primary" onclick="restock(${p.id})">Restock +10</button></td>
+        </tr>`;
+    });
+    document.getElementById("inventoryTable").innerHTML = html;
+    
+    const suggestions = products.filter(p => p.stock <= threshold);
+    let suggestHtml = "";
+    if (suggestions.length) {
+        suggestions.forEach(p => {
+            suggestHtml += `<p>• ${p.name}: Order ${Math.max(10 - p.stock, 5)} units</p>`;
+        });
+    } else {
+        suggestHtml = "<p class='text-muted'>All stock levels are good</p>";
+    }
+    document.getElementById("restockSuggestions").innerHTML = suggestHtml;
+}
+
+function updateStock(id, newStock) {
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Access Denied: Only administrators can update stock!");
+        return;
+    }
+    
+    const product = products.find(p => p.id == id);
+    if (product) {
+        product.stock = parseInt(newStock) || 0;
+        saveProducts();
+        render();
+        updateStockAlerts();
+        showToast(`✅ Stock updated for ${product.name}`, "success");
+    }
+}
+
+function restock(id) {
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Access Denied: Only administrators can restock!");
+        return;
+    }
+    
+    const product = products.find(p => p.id == id);
+    const newStock = product.stock + 10;
+    updateStock(id, newStock);
+}
+
+function updateStockThreshold() {
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Access Denied: Only administrators can update threshold!");
+        return;
+    }
+    
+    lowStockThreshold = parseInt(document.getElementById("lowStockThreshold").value) || 5;
+    saveSettings();
+    renderInventory();
+    checkLowStock();
+}
+
+// ============================================
+// REPORT FUNCTIONS
+// ============================================
+function generateReport() {
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Access Denied: Only administrators can view reports!");
+        return;
+    }
+    
+    let period = document.getElementById("reportPeriod").value;
+    let filteredSales = [...sales];
+    
+    if (period === "today") {
+        const today = new Date(); today.setHours(0,0,0,0);
+        const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
+        filteredSales = sales.filter(s => {
+            const saleDate = new Date(s.date);
+            return saleDate >= today && saleDate < tomorrow;
+        });
+    } else if (period === "yesterday") {
+        const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1); yesterday.setHours(0,0,0,0);
+        const today = new Date(); today.setHours(0,0,0,0);
+        filteredSales = sales.filter(s => {
+            const saleDate = new Date(s.date);
+            return saleDate >= yesterday && saleDate < today;
+        });
+    } else if (period === "week") {
+        const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7);
+        filteredSales = sales.filter(s => new Date(s.date) >= weekAgo);
+    } else if (period === "month") {
+        const monthAgo = new Date(); monthAgo.setMonth(monthAgo.getMonth() - 1);
+        filteredSales = sales.filter(s => new Date(s.date) >= monthAgo);
+    }
+    
+    const totalSales = filteredSales.length > 0 ? filteredSales.reduce((a, b) => a + (b.total || 0), 0) : 0;
+    const totalOrders = filteredSales.length;
+    const avgOrder = totalOrders > 0 ? totalSales / totalOrders : 0;
+    
+    const productSales = {};
+    filteredSales.forEach(s => {
+        s.cart?.forEach(i => {
+            productSales[i.name] = (productSales[i.name] || 0) + i.qty;
+        });
+    });
+    const topProductEntry = Object.entries(productSales).sort((a, b) => b[1] - a[1])[0];
+    const topProduct = topProductEntry ? `${topProductEntry[0]} (${topProductEntry[1]})` : "No sales yet";
+    
+    document.getElementById("totalSales").innerText = totalSales.toFixed(2);
+    document.getElementById("totalOrders").innerText = totalOrders;
+    document.getElementById("avgOrder").innerText = avgOrder.toFixed(2);
+    document.getElementById("topProduct").innerText = topProduct;
+    
+    const cashierSales = {};
+    filteredSales.forEach(s => {
+        cashierSales[s.cashier || "Unknown"] = (cashierSales[s.cashier || "Unknown"] || 0) + (s.total || 0);
+    });
+    let cashierHtml = "";
+    if (Object.keys(cashierSales).length > 0) {
+        for (let [cashier, amount] of Object.entries(cashierSales)) {
+            cashierHtml += `<p>${cashier}: GH₵ ${amount.toFixed(2)}</p>`;
+        }
+    } else {
+        cashierHtml = "<p class='text-muted'>No sales data yet</p>";
+    }
+    document.getElementById("cashierSales").innerHTML = cashierHtml;
+    
+    const paymentTypes = {};
+    filteredSales.forEach(s => {
+        paymentTypes[s.paymentMethod || "Cash"] = (paymentTypes[s.paymentMethod || "Cash"] || 0) + 1;
+    });
+    let paymentHtml = "";
+    if (Object.keys(paymentTypes).length > 0) {
+        for (let [method, count] of Object.entries(paymentTypes)) {
+            paymentHtml += `<p>${method}: ${count} transactions</p>`;
+        }
+    } else {
+        paymentHtml = "<p class='text-muted'>No payment data yet</p>";
+    }
+    document.getElementById("paymentBreakdown").innerHTML = paymentHtml;
+    
+    let tableHtml = "";
+    if (filteredSales.length > 0) {
+        filteredSales.slice(-10).reverse().forEach(s => {
+            tableHtml += `<tr><td>${new Date(s.date).toLocaleTimeString()}</td><td>${s.cashier || "N/A"}</td><td>${s.cart?.length || 0}</td><td>GH₵ ${(s.total || 0).toFixed(2)}</td><td>${s.paymentMethod || "Cash"}</td></tr>`;
+        });
+    } else {
+        tableHtml = "<tr><td colspan='5' class='text-center text-muted'>No transactions yet</td></tr>";
+    }
+    document.getElementById("salesTable").innerHTML = tableHtml;
+}
+
+// ============================================
+// TAB NAVIGATION
+// ============================================
+function showTab(tab) {
+    document.querySelectorAll(".report-tab").forEach(t => t.classList.remove("active"));
+    event.target.classList.add("active");
+    
+    document.getElementById("productsTab").style.display = tab === "products" ? "block" : "none";
+    
+    if (currentUser && currentUser.role === "admin") {
+        document.getElementById("reportsTab").style.display = tab === "reports" ? "block" : "none";
+        document.getElementById("inventoryTab").style.display = tab === "inventory" ? "block" : "none";
+        document.getElementById("manageTab").style.display = tab === "manage" ? "block" : "none";
+        
+        if (tab === "reports") generateReport();
+        if (tab === "inventory") renderInventory();
+        if (tab === "manage") renderManageProducts();
+    } else {
+        document.getElementById("reportsTab").style.display = "none";
+        document.getElementById("inventoryTab").style.display = "none";
+        document.getElementById("manageTab").style.display = "none";
+    }
+}
+
+// ============================================
+// EVENT LISTENERS
+// ============================================
+document.querySelectorAll("#category-list .nav-item").forEach(item => {
+    item.addEventListener("click", function() {
+        document.querySelectorAll("#category-list .nav-item").forEach(i => i.classList.remove("active"));
+        this.classList.add("active");
+        currentCategory = this.dataset.category;
+        render();
+    });
+});
+
+document.getElementById("search").addEventListener("keyup", function() {
+    searchTerm = this.value;
+    render();
+});
+
+document.getElementById("searchBtn").addEventListener("click", function() {
+    searchTerm = document.getElementById("search").value;
+    render();
+});
+
+document.getElementById("discount").addEventListener("input", updateCart);
+document.getElementById("shipping").addEventListener("input", updateCart);
+document.getElementById("roundoff").addEventListener("change", updateCart);
+document.getElementById("amountReceived").addEventListener("input", calculateChange);
+
+document.getElementById("amountReceived").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        if (parseFloat(this.value) >= parseFloat(document.getElementById("total").innerText)) {
+            placeOrder();
+        } else {
+            alert("Payment insufficient!");
+        }
+    }
+});
+
+// Manage products search and filter
+const manageSearch = document.getElementById("manageSearch");
+const manageCategory = document.getElementById("manageCategory");
+if (manageSearch) manageSearch.addEventListener("keyup", filterManageProducts);
+if (manageCategory) manageCategory.addEventListener("change", filterManageProducts);
+
+// ============================================
+// TOAST NOTIFICATION
+// ============================================
+function showToast(msg, type = "success") {
+    const colors = {
+        success: "#27ae60",
+        error: "#dc3545",
+        warning: "#ffc107",
+        info: "#17a2b8"
+    };
+    const toast = document.createElement("div");
+    toast.style.cssText = `position:fixed;bottom:20px;right:20px;background:${colors[type]};color:white;padding:10px 20px;border-radius:5px;z-index:9999`;
+    toast.innerText = msg;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// ============================================
+// INITIALIZE
+// ============================================
+initializeData();
+updateCart();
+checkLowStock();
+
+document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) loadLatestData();
+});
+
+window.addEventListener('beforeunload', function() {
+    if (syncTimer) clearInterval(syncTimer);
+});
+</script>
+
+</body>
+</html>
